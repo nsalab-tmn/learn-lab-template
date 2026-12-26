@@ -27,7 +27,7 @@ variable "variant_seed" {
 
 # The container's hard limits (#34), the same defaults as the stands' (learn-infra#467: the
 # largest course labs idle at about 51 MiB). Memory in MB, with no swap on top; CPUs as a
-# decimal string ("1.0" is one core); the number of processes.
+# decimal string ("1.0" is one core).
 variable "memory_mb" {
   type    = number
   default = 512
@@ -36,9 +36,4 @@ variable "memory_mb" {
 variable "cpus" {
   type    = string
   default = "1.0"
-}
-
-variable "pids_limit" {
-  type    = number
-  default = 256
 }
