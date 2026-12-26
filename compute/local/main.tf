@@ -45,6 +45,15 @@ resource "docker_container" "lab" {
     "VARIANT_SEED=${var.variant_seed}",
   ]
 
+  # The container's hard limits (#34): memory with no swap, and CPU. A runaway lab stops at
+  # them instead of taking the host. The stands apply the same defaults to every lab container
+  # without limits of its own (learn-infra#467), and the process limit, which this provider's
+  # docker_container has no argument for. A heavy lab raises the two through the variables.
+  # `cpus` needs kreuzwerker/docker 3.2 or later (the deployer mirrors 3.9.0).
+  memory      = var.memory_mb
+  memory_swap = var.memory_mb
+  cpus        = var.cpus
+
   # Attach to the shared lab network so learn-assessment can reach the container.
   networks_advanced {
     name = data.docker_network.labs.name
