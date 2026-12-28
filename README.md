@@ -92,6 +92,5 @@ target-agnostic. **Per-target playbooks must expose an identical output contract
   (port 22). **All** vCenter inventory (datacenter/cluster/datastore/network/template/folder) is a
   `TF_VAR_VSPHERE_*` variable — zero DCIX literals ([lab-compute-and-variants#120](https://github.com/nsalab-tmn/learn-knowledge-base/blob/main/conventions/lab-compute-and-variants.md)); auth is ambient
   `VSPHERE_*` (passthrough, [learn-lab-deploy#58](https://github.com/nsalab-tmn/learn-lab-deploy/issues/58)). Live acceptance is the deploy→SSH-grade→destroy run on vCenter.
-- **Azure was removed** on 2026-12-29: the platform no longer offers it (learn-knowledge-base#845 D,
-  learn-core#807, learn-lab-deploy#143), so the template ships no `compute/azure/` and no legacy
-  `assessment/`.
+- **Azure was removed** on 2026-12-29: the platform no longer offers it (learn-core#807,
+  learn-lab-deploy#143), so the template ships no `compute/azure/` and no legacy `assessment/`.
