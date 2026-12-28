@@ -1,9 +1,7 @@
 # `assessment.docker/` — pyATS/SSH marking scheme for the local Docker lab
 
 The assessment side of the local lab target, written for the **current `learn-assessment@master`
-(pyATS) engine** — which connects to the *running* lab over SSH and audits it, rather than the
-Azure-management-REST model in this repo's `assessment/marking-scheme.json` (that predates the
-pyATS engine and does not apply to a Docker lab).
+(pyATS) engine**, which connects to the *running* lab over SSH and audits it.
 
 > **Status: reviewed by the assessment agent (LGTM), and the data plane is live-validated.**
 > The `compute/local/` → SSH-grade → destroy loop was run against a real Docker daemon (container
@@ -66,7 +64,6 @@ Two aspects, 10 marks total — a template to adapt:
 The engine already grades a **folder** fetched from `{materialId}/{assessmentPath}/`, and core
 sends `assessmentPath` in the `learn-assess` message. So the work is on the **core** side: store
 this `assessment.docker/` content in the assets bucket and pick the right `assessmentPath`
-**per lab target** (`assessment.docker` for local, the legacy Azure `assessment/` for cloud) —
-the symmetric partner of the per-target `deployPath`. The `learn-metadata.json` single-`$ref`
-model is the retired Azure-REST shape and doesn't apply. Tracked toward a KB amendment + a core
+**per lab target** (`assessment.docker` for local, `assessment.vsphere` for vSphere), the
+symmetric partner of the per-target `deployPath`. Tracked toward a KB amendment + a core
 issue; see learn-lab-deploy#38 and the multi-target-data-plane decision.

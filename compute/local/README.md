@@ -1,7 +1,7 @@
 # `compute/local/` — local (Docker) lab target
 
-A Terraform playbook that provisions this lab as a **Docker container** instead of an Azure
-VM, so the whole Learn stack can run and grade a lab **offline** on `docker compose`. It is the
+A Terraform playbook that provisions this lab as a **Docker container**, so the whole Learn
+stack can run and grade a lab **offline** on `docker compose`. It is the
 material-side piece of the local lab target — see the design in
 [learn-lab-deploy#38](https://github.com/nsalab-tmn/learn-lab-deploy/issues/38) and the KB
 decision [multi-target-data-plane](https://github.com/nsalab-tmn/learn-knowledge-base/blob/main/decisions/multi-target-data-plane.md).
@@ -29,11 +29,11 @@ reference. Keep the names **identical across targets** so one marking scheme gra
 ## Using it as a material's compute kind
 
 `learn-core` ingests provisioning folders under the `compute` authoring key, keyed by **compute
-kind**: `"compute": { "local": { "$ref": "./compute/local" }, "azure": { "$ref": "./compute/azure" } }`
+kind**: `"compute": { "local": { "$ref": "./compute/local" }, "vsphere": { "$ref": "./compute/vsphere" } }`
 (`local`≡`docker`, `local` required). Core resolves the active kind by `LEARN_CORE_LAB_COMPUTE`
 and stores the `deploymentPath` `{kind: path}` map (learn-core#196); the legacy single `deploy`
-authoring key is now **rejected with a 400**. This folder is the `local` kind; the Azure kind
-lives in [`../azure/`](../azure/).
+authoring key is now **rejected with a 400**. This folder is the `local` kind; the vSphere
+kind lives in [`../vsphere/`](../vsphere/).
 
 ## Status / caveats
 
@@ -43,7 +43,6 @@ lives in [`../azure/`](../azure/).
   assessment marking scheme.
 - **Assessment side** is drafted in [`../../assessment.docker/`](../../assessment.docker/README.md)
   (pyATS/SSH marking scheme for the current `learn-assessment` engine) — in review with the
-  assessment agent. The repo's legacy `assessment/marking-scheme.json` (Azure-management-REST)
-  does not apply to a Docker lab.
+  assessment agent.
 - **Fully offline** requires the `sshd` image present on the host (pre-pull once); the
   socket-proxy allows the daemon to pull on first use.

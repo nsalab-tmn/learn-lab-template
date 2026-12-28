@@ -2,21 +2,15 @@
   "title": "E2E — Lab exam (Docker)",
   "shortName": "e2e_lab_exam",
   "materialType": "lab-exam",
-  "description": "Exam variant of the hands-on lab; same dual-target playbooks as the sample lab.",
+  "description": "Exam variant of the hands-on lab; same playbooks as the sample lab.",
   "compute": {
     "local": {
       "$ref": "../../compute/local"
-    },
-    "azure": {
-      "$ref": "../../compute/azure"
     }
   },
   "assessment": {
     "local": {
       "$ref": "../../assessment.docker"
-    },
-    "azure": {
-      "$ref": "../../assessment"
     }
   },
   "text": {

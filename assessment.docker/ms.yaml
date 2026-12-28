@@ -5,8 +5,7 @@
 # fails if its target device is unreachable or any action raises. `verify_output` runs a shell
 # command over SSH and asserts each tag is (present|absent) per `tags_are_present`.
 #
-# This replaces the Azure-management-REST marking-scheme.json for the local target. It grades a
-# tiny sample task (see testProject in assessment.docker/README.md): the learner SSHes in and
+# It grades a tiny sample task (see testProject in assessment.docker/README.md): the learner SSHes in and
 # writes "done" into /home/learner/answer.txt.
 mark: 0
 max_mark: 0
